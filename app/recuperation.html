@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SlimBoard · récupération des données de cet appareil</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;max-width:34rem;margin:0 auto;padding:24px;color:#0b1d33;background:#f4f6f2}
+  button{display:block;width:100%;margin:12px 0;padding:14px;border:0;border-radius:10px;background:#0b1d33;color:#fff;font:inherit;font-weight:700}
+  button[disabled]{opacity:.45}
+  #etat{white-space:pre-line}
+</style>
+</head>
+<body>
+<h1>Récupération</h1>
+<p>À utiliser seulement après un retour à une ancienne version de SlimBoard. Fermez d’abord tous les autres onglets SlimBoard. Rien n’est affiché ni envoyé sur internet.</p>
+<button id="remettre" disabled>Remettre les données de cet appareil pour l’ancienne version</button>
+<button id="copier" disabled>Télécharger une copie de mes données</button>
+<p id="etat" role="status">Lecture…</p>
+<script>
+(function () {
+  var PREFIXE = 'waterpolo-tactique/', RESTENT = 'waterpolo-tactique/build/v1', OWNER = 'waterpolo-tactique/data-club/v1';
+  var etat = document.getElementById('etat'), remettre = document.getElementById('remettre'), copier = document.getElementById('copier');
+  var dire = function (t) { etat.textContent = t; };
+  var ouvrir = function () {
+    return new Promise(function (ok, non) {
+      var absente = false, r = indexedDB.open('slimboard');
+      r.onupgradeneeded = function () { absente = true; r.transaction.abort(); };
+      r.onsuccess = function () { ok(r.result); };
+      r.onerror = function () { absente ? ok(null) : non(r.error); };
+    });
+  };
+  var lire = function (db) {
+    return new Promise(function (ok, non) {
+      var tx = db.transaction('kv', 'readonly'), out = [], c = tx.objectStore('kv').openCursor();
+      c.onsuccess = function () { if (!c.result) return; out.push([c.result.key, c.result.value.v, c.result.value.rev]); c.result.continue(); };
+      tx.oncomplete = function () { ok(out); };
+      tx.onabort = function () { non(tx.error); };
+    });
+  };
+  var compte = function () {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (/^sb-.*-auth-token$/.test(k)) {
+        try { var s = JSON.parse(localStorage.getItem(k)); if (s && s.user && s.user.id) return s.user.id; } catch (e) {}
+      }
+    }
+    return null;
+  };
+  ouvrir().then(function (db) {
+    if (!db) return dire('Aucune donnée à récupérer sur cet appareil.');
+    return lire(db).then(function (lignes) {
+      var ours = lignes.filter(function (l) { return String(l[0]).indexOf(PREFIXE) === 0 && l[0] !== RESTENT; });
+      if (!ours.length) return dire('Aucune donnée à récupérer sur cet appareil.');
+      var proprietaire = (ours.filter(function (l) { return l[0] === OWNER; })[0] || [])[1] || null;
+      var moi = compte();
+      // la copie téléchargée ne contient que ce qui appartient au compte connecté (ou au travail fait sans aucun compte)
+      var aMoi = ours.filter(function (l) {
+        var k = l[0], at = k.indexOf('@');
+        if (at >= 0) { var q = k.slice(at + 1); return moi ? q === moi || q.indexOf(moi + '|') === 0 : !proprietaire && (q === 'hors-compte' || q === 'sans-compte'); }
+        return proprietaire ? !!moi && proprietaire.replace(/^>/, '').indexOf(moi + '|') === 0 : true;
+      });
+      dire(ours.length + ' élément(s) enregistré(s) sur cet appareil.' + (aMoi.length ? '' : '\nConnectez-vous dans SlimBoard avec votre compte pour pouvoir en télécharger une copie.'));
+      remettre.disabled = false;
+      copier.disabled = !aMoi.length;
+      copier.onclick = function () {
+        var cles = {};
+        aMoi.forEach(function (l) { cles[l[0]] = l[1]; });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify({ exporte: new Date().toISOString(), cles: cles })], { type: 'application/json' }));
+        a.download = 'slimboard-copie-' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click();
+        dire('Copie téléchargée. Elle contient des données personnelles : gardez-la en lieu sûr.');
+      };
+      remettre.onclick = function () {
+        if (!window.confirm('Remettre ces données pour l’ancienne version de SlimBoard ?')) return;
+        var avant = {};
+        ours.forEach(function (l) { avant[l[0]] = localStorage.getItem(l[0]); });
+        var revenir = function () {
+          Object.keys(avant).forEach(function (k) { try { avant[k] === null ? localStorage.removeItem(k) : localStorage.setItem(k, avant[k]); } catch (e) {} });
+        };
+        try {
+          ours.forEach(function (l) { localStorage.setItem(l[0], l[1]); });
+        } catch (e) {
+          revenir();
+          return dire('Place insuffisante dans le navigateur : rien n’a été changé. Téléchargez une copie et gardez-la.');
+        }
+        var tx = db.transaction('meta', 'readwrite'), meta = tx.objectStore('meta'), revs = {};
+        ours.forEach(function (l) { meta.put(l[1], 'inst:' + l[0]); revs[l[0]] = l[2]; });
+        meta.put({ at: Date.now(), revs: revs }, 'retour');
+        tx.oncomplete = function () { dire('Données remises. Ouvrez maintenant SlimBoard : vos saisies non envoyées y sont.'); };
+        tx.onabort = function () { revenir(); dire('Échec : rien n’a été changé.'); };
+      };
+    });
+  }).catch(function () { dire('Le stockage de ce navigateur ne répond pas. Fermez les autres onglets et rechargez cette page.'); });
+})();
+</script>
+</body>
+</html>
