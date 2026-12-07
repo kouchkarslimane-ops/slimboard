@@ -43,10 +43,11 @@
       <li><b>Ton adresse e-mail</b>, pour te connecter (sans mot de passe : un lien ou un code t'est envoyé).</li>
       <li><b>Les données de ton club</b> que tu choisis de sauvegarder : équipes, joueurs et encadrement (nom, prénom, numéro, poste, date de naissance, téléphone, e-mail, photo), agenda, présences, compositions, résultats, buteurs, tests physiques et notes, playbook.</li>
       <li><b>Les stratégies publiées</b> par l'encadrement à un match, une équipe ou tout le club : une copie figée de chaque version publiée, et la date à laquelle chaque joueur ou parent l'a ouverte (pour que l'entraîneur sache qui l'a consultée).</li>
+      <li><b>Les commentaires audio</b> que l'encadrement joint à une stratégie publiée (offres Coach et Club) : l'enregistrement de sa voix (3 minutes au plus), sa durée, la date et le compte qui l'a envoyé.</li>
       <li><b>Les commentaires</b> écrits sous une stratégie publiée : le texte, son auteur, le joueur au nom duquel il est écrit, la date, et les éventuels signalements.</li>
       <li><b>Pour les joueurs et les parents invités</b> : le lien entre leur compte et le joueur concerné, et leurs réponses (présent, absent, peut-être).</li>
     </ul>
-    <p><b>Les pièces d'identité, licences et certificats</b> ajoutés à une fiche restent sur l'appareil de l'entraîneur : seul le nom du fichier est sauvegardé, jamais le document lui-même. Les <b>enregistrements audio</b> du commentaire restent aussi sur l'appareil.</p>
+    <p><b>Les pièces d'identité, licences et certificats</b> ajoutés à une fiche restent sur l'appareil de l'entraîneur : seul le nom du fichier est sauvegardé, jamais le document lui-même. Un <b>commentaire audio</b> reste sur l'appareil de l'entraîneur tant qu'il ne publie pas la stratégie : il n'est envoyé qu'au moment de la publication, et seulement avec l'offre Coach ou Club. Avec l'offre gratuite, il ne quitte jamais l'appareil.</p>
   </section>
 
   <section>
@@ -70,6 +71,11 @@
   </section>
 
   <section>
+    <h2>Commentaires audio</h2>
+    <p>Un commentaire audio publié s'écoute dans l'application par les mêmes personnes que la stratégie qu'il accompagne (les convoqués du match, l'équipe ou tout le club) et par l'encadrement qui la gère. Il est rangé dans un espace privé : il n'a pas d'adresse publique, et chaque écoute est vérifiée par le serveur. Dès que la stratégie est retirée, les joueurs et les parents ne peuvent plus l'écouter.</p>
+  </section>
+
+  <section>
     <h2>Où sont les données ?</h2>
     <p>Les données en ligne sont hébergées par <b>Supabase</b> sur des serveurs situés dans l'<b>Union européenne (Irlande)</b>. Les e-mails de connexion sont envoyés par <b>Brevo</b> (France). Ces prestataires agissent pour notre compte et ne peuvent pas utiliser tes données pour autre chose. Les échanges sont chiffrés (HTTPS) et chaque utilisateur n'accède qu'à ce que son rôle autorise.</p>
   </section>
@@ -78,6 +84,7 @@
     <h2>Combien de temps ?</h2>
     <p>Tant que ton compte existe. Si tu supprimes ton compte, les données en ligne correspondantes sont effacées immédiatement.</p>
     <p>Les commentaires sont effacés automatiquement <b>12 mois</b> après leur écriture, ou <b>30 jours</b> après le retrait de la stratégie, si cela arrive avant.</p>
+    <p>Un commentaire audio est effacé <b>30 jours</b> après le retrait ou le remplacement de la version qu'il accompagne, et au plus tard <b>12 mois</b> après sa publication. Un enregistrement envoyé mais jamais publié est effacé le lendemain, et ceux d'un club supprimé la nuit suivante. Il fait partie de la stratégie du club : si l'entraîneur qui l'a enregistré supprime son compte, il reste dans la stratégie publiée jusqu'à ces délais.</p>
     <p>Si tu supprimes ton compte, les commentaires que tu as écrits restent visibles dans le fil de discussion, mais sans aucun nom d'auteur, jusqu'à leur effacement selon ces durées. Tu peux les supprimer toi-même avant de supprimer ton compte.</p>
   </section>
 
@@ -98,7 +105,7 @@
   <section>
     <h2>Autorisations de l'application</h2>
     <ul>
-      <li><b>Micro</b> : enregistrer ton commentaire sur une action tactique, uniquement quand tu le demandes.</li>
+      <li><b>Micro</b> : enregistrer ton commentaire sur une action tactique, uniquement quand tu le demandes. Il n'est envoyé en ligne que si tu publies la stratégie (voir « Commentaires audio »).</li>
       <li><b>Enregistrement de l'écran</b> : filmer l'animation d'un système pour la partager, uniquement quand tu le lances.</li>
       <li><b>Photos et appareil photo</b> : logos, photos des joueurs et des séances.</li>
       <li><b>Contacts</b> : remplir le téléphone d'un joueur à partir de tes contacts, quand tu le choisis. Tes contacts ne sont pas envoyés sur nos serveurs.</li>
