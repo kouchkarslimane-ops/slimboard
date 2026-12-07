@@ -1,0 +1,19 @@
+1
+00:00:02,001 --> 00:00:05,184
+Ouvre Club, puis touche « ☁️ Compte » en haut.
+
+2
+00:00:05,184 --> 00:00:08,520
+Saisis ton adresse e-mail.
+
+3
+00:00:08,520 --> 00:00:10,542
+Touche « Recevoir le lien de connexion ».
+
+4
+00:00:10,542 --> 00:00:14,123
+Tu reçois un lien, ou un code à 6 chiffres à saisir ici.
+
+5
+00:00:14,123 --> 00:00:18,225
+Pas de mot de passe à retenir : tu es connecté.

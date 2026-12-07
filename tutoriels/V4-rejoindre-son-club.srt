@@ -1,0 +1,15 @@
+1
+00:00:04,097 --> 00:00:06,108
+Ton club t’a envoyé un code.
+
+2
+00:00:06,108 --> 00:00:10,299
+Saisis-le, puis touche « Vérifier le code ».
+
+3
+00:00:10,299 --> 00:00:15,547
+Vérifie le club et l’équipe, puis « Ajouter cet accès ».
+
+4
+00:00:15,547 --> 00:00:19,449
+C’est fait : tu es dans ton club.

@@ -1,0 +1,19 @@
+1
+00:00:03,259 --> 00:00:06,307
+Choisis ton équipe, puis touche « ＋ Événement ».
+
+2
+00:00:06,307 --> 00:00:11,803
+Entraînement, date, horaires : touche « Enregistrer ».
+
+3
+00:00:11,803 --> 00:00:14,906
+Les familles le voient tout de suite dans leur planning.
+
+4
+00:00:14,906 --> 00:00:19,634
+Le jour J, ouvre l’événement et touche « ✅ Présences ».
+
+5
+00:00:19,634 --> 00:00:23,735
+Coche ou décoche chaque joueur : l’appel est fait.

@@ -1,0 +1,15 @@
+1
+00:00:04,068 --> 00:00:06,676
+Pas encore de club ? Donne-lui un nom.
+
+2
+00:00:06,676 --> 00:00:10,530
+Touche « Créer mon club en ligne ».
+
+3
+00:00:10,530 --> 00:00:15,211
+Ajoute ta première équipe avec « ＋ Équipe ».
+
+4
+00:00:15,211 --> 00:00:19,112
+Ton club est sauvegardé en ligne.

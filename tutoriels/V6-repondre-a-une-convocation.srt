@@ -1,0 +1,19 @@
+1
+00:00:03,205 --> 00:00:06,308
+Ton planning s’affiche dès l’ouverture.
+
+2
+00:00:06,308 --> 00:00:08,929
+Touche « Présent », « Peut-être » ou « Absent ».
+
+3
+00:00:08,929 --> 00:00:11,632
+L’entraîneur voit ta réponse tout de suite.
+
+4
+00:00:11,632 --> 00:00:14,825
+Une réponse par événement, entraînement comme match.
+
+5
+00:00:14,825 --> 00:00:18,327
+Tu peux changer d’avis : touche une autre réponse.
