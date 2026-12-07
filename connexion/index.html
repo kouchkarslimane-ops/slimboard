@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Connexion à SlimBoard</title>
+<style>
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eff1f3;color:#102338;display:flex;min-height:100vh;align-items:center;justify-content:center}
+  .c{background:#fff;border:1px solid #dfe6ee;border-radius:14px;padding:32px 24px;max-width:420px;text-align:center}
+  a.b{display:inline-block;background:#FFC800;color:#102338;text-decoration:none;font-weight:bold;padding:14px 26px;border-radius:30px;margin-top:16px}
+  p.m{font-size:13px;color:#607086}
+</style>
+</head>
+<body>
+<div class="c">
+  <h1 style="font-size:22px">Connexion à SlimBoard…</h1>
+  <p id="t">Un instant, tu vas être connecté.</p>
+  <a class="b" id="b" href="https://slimboard.fr/app/" style="display:none">Me connecter à SlimBoard</a>
+  <p class="m" id="m"></p>
+</div>
+<script>
+// Le bouton des e-mails de connexion pointe ici (slimboard.fr) plutôt que directement vers supabase.co :
+// les messageries (Outlook/Hotmail surtout) se méfient d'un lien vers un autre domaine que l'expéditeur.
+// Modèle d'e-mail : https://slimboard.fr/connexion/#{{ .ConfirmationURL }}
+// Seuls les liens de vérification des projets SlimBoard (production et TEST) sont suivis.
+(function () {
+  var ALLOWED = [
+    'https://bzeuhfozfgjnvkwtlfvp.supabase.co/auth/v1/verify?',
+    'https://rdbctvxrhiiquacntfpl.supabase.co/auth/v1/verify?'
+  ];
+  var raw = location.hash.slice(1);
+  var url = raw;
+  try { if (!/^https:\/\//.test(url)) url = decodeURIComponent(raw); } catch (e) {}
+  url = url.replace(/&amp;/g, '&');
+  var ok = ALLOWED.some(function (p) { return url.indexOf(p) === 0; }) && !/[\s"'<>]/.test(url);
+  var b = document.getElementById('b');
+  if (ok) {
+    history.replaceState(null, '', location.pathname);
+    b.href = url;
+    b.style.display = 'inline-block';
+    document.getElementById('m').textContent = "Si rien ne se passe, touche le bouton.";
+    location.replace(url);
+  } else {
+    document.getElementById('t').textContent = "Ce lien de connexion n'est pas valide ou est incomplet. Demande un nouveau lien depuis l'application.";
+    b.style.display = 'inline-block';
+    b.textContent = 'Ouvrir SlimBoard';
+  }
+})();
+</script>
+</body>
+</html>
