@@ -1,0 +1,15 @@
+1
+00:00:03,052 --> 00:00:05,775
+Ouvre ton compte, rubrique « Membres du club ».
+
+2
+00:00:05,775 --> 00:00:07,860
+Touche « Inviter un entraîneur ».
+
+3
+00:00:07,860 --> 00:00:11,625
+Choisis les équipes qu’il pourra voir.
+
+4
+00:00:11,625 --> 00:00:16,030
+Envoie-lui le code : il le saisit à sa connexion.
