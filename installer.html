@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer SlimBoard</title>
+<meta name="description" content="Installer SlimBoard sur iPhone, iPad, Android ou ordinateur, sans passer par un store.">
+<link rel="icon" href="icone.png">
+<style>
+  :root { --ink:#0B1D33; --water:#0B7FA8; --buoy:#FFD21F; --bg:#f3f5f1; --line:#dfe6ee; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:28px; margin:8px 0 4px; text-align:center; }
+  .sub { color:var(--water); font-weight:600; margin:0 0 20px; text-align:center; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:0 0 14px; }
+  .card.here { border:2px solid var(--water); }
+  .card h2 { font-size:19px; margin:0 0 6px; }
+  .card ol { margin:6px 0 0; padding-left:22px; }
+  .tag { display:none; float:right; background:var(--buoy); border-radius:999px; padding:0 10px; font-size:13px; font-weight:700; }
+  .here .tag { display:inline-block; }
+  .btn { display:inline-block; background:var(--water); color:#fff; text-decoration:none; font-weight:800; padding:12px 22px; border-radius:12px; margin:8px 0 4px; }
+  .small { font-size:14px; color:#5b6b7c; }
+  footer { margin-top:28px; font-size:14px; color:#5b6b7c; text-align:center; }
+  a { color:var(--water); }
+</style>
+</head>
+<body>
+<main>
+  <p style="text-align:center;margin:0"><a href="./"><img src="logo.png" alt="SlimBoard" style="width:100%;max-width:360px"></a></p>
+  <h1>Installer SlimBoard</h1>
+  <p class="sub">Sans store : directement depuis slimboard.fr, sur tous vos appareils.</p>
+
+  <div class="card" id="ios">
+    <span class="tag">Votre appareil</span>
+    <h2>📱 iPhone et iPad</h2>
+    <ol>
+      <li>Ouvrez <a href="app/">slimboard.fr/app</a> dans <b>Safari</b>.</li>
+      <li>Touchez <b>Partager</b> (le carré avec une flèche vers le haut).</li>
+      <li>Choisissez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li>
+    </ol>
+    <p class="small">SlimBoard s'ouvre ensuite en plein écran depuis son icône, comme une appli, et reste utilisable sans réseau au bord du bassin.</p>
+  </div>
+
+  <div class="card" id="android">
+    <span class="tag">Votre appareil</span>
+    <h2>🤖 Tablette ou téléphone Android</h2>
+    <p style="margin:0"><b>Le plus simple :</b> ouvrez <a href="app/">slimboard.fr/app</a> dans Chrome, puis menu <b>⋮</b> → <b>Installer l'application</b> (ou <b>Ajouter à l'écran d'accueil</b>).</p>
+    <p style="margin:10px 0 0"><b>Appli Android complète</b> (enregistrement audio et notifications natives) :</p>
+    <a class="btn" href="https://github.com/kouchkarslimane-ops/slimboard/releases/latest/download/SlimBoard.apk">⬇️ Télécharger SlimBoard pour Android</a>
+    <ol>
+      <li>Ouvrez le fichier téléchargé <b>SlimBoard.apk</b>.</li>
+      <li>La première fois, Android demande d'autoriser Chrome à installer des applications : touchez <b>Paramètres</b>, activez l'autorisation, puis revenez.</li>
+      <li>Touchez <b>Installer</b>. Les mises à jour s'installent ensuite de la même façon, par-dessus, sans perdre vos données.</li>
+    </ol>
+    <p class="small">Fichier signé par SlimBoard. Son empreinte SHA-256 est indiquée sur la <a href="https://github.com/kouchkarslimane-ops/slimboard/releases/latest">page de la version</a>.</p>
+  </div>
+
+  <div class="card" id="pc">
+    <span class="tag">Votre appareil</span>
+    <h2>💻 Ordinateur</h2>
+    <ol>
+      <li>Ouvrez <a href="app/">slimboard.fr/app</a> dans Chrome ou Edge.</li>
+      <li>Cliquez sur l'icône <b>Installer</b> à droite de la barre d'adresse (ou menu → <b>Installer SlimBoard</b>).</li>
+    </ol>
+    <p class="small">Sur Safari (Mac) : menu <b>Fichier</b> → <b>Ajouter au Dock</b>. Firefox : utilisez simplement le site.</p>
+  </div>
+
+  <p style="text-align:center"><a class="btn" href="app/">🤽 Ouvrir SlimBoard</a></p>
+  <footer>
+    <p><a href="./">Accueil</a> · <a href="conditions.html">Conditions d'utilisation</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
+    <p>SlimBoard · Slimane KOUCHKAR, entrepreneur individuel · France</p>
+  </footer>
+</main>
+<script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    var id = /iPhone|iPad|iPod/.test(ua) || ipad ? 'ios' : /Android/.test(ua) ? 'android' : 'pc';
+    var el = document.getElementById(id);
+    if (el) { el.className += ' here'; el.parentNode.insertBefore(el, el.parentNode.querySelector('.card')); }
+  })();
+</script>
+</body>
+</html>
