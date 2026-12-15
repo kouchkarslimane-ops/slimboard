@@ -3,16 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SlimBoard · Tableau tactique de water-polo</title>
-<meta name="description" content="SlimBoard, le tableau tactique et l'outil de club des entraîneurs de water-polo.">
-<link rel="icon" href="icone.png">
+<title>SlimBoard · Tableau tactique et application de club de water-polo</title>
+<meta name="description" content="SlimBoard, l'application des entraîneurs de water-polo : tableau tactique animé, playbook, agenda, convocations, appel, feuilles de match en PDF et table de marque. Sur iPhone, iPad, Android et ordinateur.">
+<link rel="canonical" href="https://slimboard.fr/">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="google-site-verification" content="NAtYgd2xKV3B7W5Ha_V__tEdo17tynKZgUXbPe0RRd4" />
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="SlimBoard">
+<meta property="og:url" content="https://slimboard.fr/">
+<meta property="og:title" content="SlimBoard · Le tableau tactique du water-polo">
+<meta property="og:description" content="Tableau tactique animé, playbook et outil de club pour les entraîneurs, les joueurs et les parents de water-polo.">
+<meta property="og:image" content="https://slimboard.fr/logo-1280.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="418">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://slimboard.fr/#site",
+      "url": "https://slimboard.fr/",
+      "name": "SlimBoard",
+      "inLanguage": "fr-FR"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "SlimBoard",
+      "url": "https://slimboard.fr/",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "iOS, iPadOS, Android, Windows, macOS (application web installable)",
+      "inLanguage": "fr-FR",
+      "description": "Tableau tactique de water-polo et outil de gestion de club : systèmes animés, playbook, agenda, convocations, appel, feuilles de match en PDF, table de marque."
+    }
+  ]
+}
+</script>
 <style>
   :root { --ink:#0B1D33; --water:#0B7FA8; --buoy:#FFD21F; --bg:#f3f5f1; --line:#dfe6ee; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   main { max-width:860px; margin:0 auto; padding:24px 16px 48px; text-align:center; }
-  .logo { width:100%; max-width:640px; }
+  .logo { width:100%; max-width:640px; height:auto; }
+  .more { text-align:left; margin-top:32px; }
+  .more h2 { font-size:21px; margin:26px 0 8px; }
+  .more p, .more li { font-size:16px; color:#3c4b5c; }
+  .more ul { padding-left:20px; margin:0; }
   h1 { font-size:28px; margin:8px 0 4px; }
   .sub { color:var(--water); font-weight:600; margin:0 0 24px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; text-align:left; }
@@ -26,8 +65,8 @@
 </head>
 <body>
 <main>
-  <img class="logo" src="logo.png" alt="SlimBoard">
-  <h1>Le tableau tactique du water-polo</h1>
+  <picture><source srcset="logo.webp" type="image/webp"><img class="logo" src="logo-1280.png" alt="SlimBoard, le tableau tactique du water-polo" width="1280" height="418"></picture>
+  <h1>Le tableau tactique et l'application de club du water-polo</h1>
   <p class="sub">Pensé par un entraîneur, pour les entraîneurs, les joueurs et les parents.</p>
   <div class="grid">
     <div class="card"><h2>🤽 Le bassin</h2><p>Systèmes en plusieurs étapes, animés, en attaque comme en défense. Playbook, formations, vidéo commentée.</p></div>
@@ -36,6 +75,23 @@
   </div>
   <p style="margin:26px 0 6px"><a href="app/" style="display:inline-block;background:#0B7FA8;color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:14px 28px;border-radius:14px">🤽 Ouvrir SlimBoard</a></p>
   <p style="font-size:14px;color:#3c4b5c;margin:0 0 8px">À installer sur <b>iPhone, iPad, Android ou ordinateur</b>, sans passer par un store : <a href="installer.html"><b>Installer SlimBoard</b></a>.</p>
+  <section class="more">
+    <h2>Pour l'entraîneur de water-polo</h2>
+    <ul>
+      <li>Un tableau tactique au format du bassin : placez les bonnets, dessinez les déplacements et animez vos systèmes étape par étape.</li>
+      <li>Un playbook pour ranger vos systèmes d'attaque et de défense, et les partager avec vos joueurs.</li>
+      <li>Un chrono et une table de marque pour les matchs et les entraînements.</li>
+    </ul>
+    <h2>Pour le club</h2>
+    <ul>
+      <li>Un agenda des entraînements et des matchs, avec convocations et réponses présent ou absent.</li>
+      <li>L'appel à l'entraînement et le suivi des présences.</li>
+      <li>Les compositions d'équipe et les feuilles de match en PDF.</li>
+      <li>Les tests physiques et la fiche de chaque joueur.</li>
+    </ul>
+    <h2>Pour les joueurs et les parents</h2>
+    <p>Chacun rejoint le club avec un code ou un lien d'invitation, voit son planning et répond aux convocations depuis son téléphone.</p>
+  </section>
   <div class="gift">🎁 Toutes les fonctions Pro offertes pendant le lancement</div>
   <footer>
     <p><a href="conditions.html">Conditions d'utilisation</a> · <a href="confidentialite.html">Politique de confidentialité</a> · <a href="confidentialite.html#suppression">Supprimer mon compte</a></p>

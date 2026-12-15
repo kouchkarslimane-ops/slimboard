@@ -1,0 +1,5 @@
+# slimboard.fr : tout le site peut être exploré, sauf la page technique de connexion.
+User-agent: *
+Disallow: /connexion/
+
+Sitemap: https://slimboard.fr/sitemap.xml
