@@ -1,19 +1,19 @@
 1
-00:00:02,001 --> 00:00:05,097
+00:00:02,002 --> 00:00:05,087
 Choisis ton équipe, puis touche « ＋ Événement ».
 
 2
-00:00:05,097 --> 00:00:11,129
+00:00:05,087 --> 00:00:11,153
 Entraînement, date, horaires : touche « Enregistrer ».
 
 3
-00:00:11,129 --> 00:00:14,232
+00:00:11,153 --> 00:00:14,258
 Les familles le voient tout de suite dans leur planning.
 
 4
-00:00:14,232 --> 00:00:18,976
+00:00:14,258 --> 00:00:19,003
 Le jour J, ouvre l’événement et touche « ✅ Appel ».
 
 5
-00:00:18,976 --> 00:00:23,081
+00:00:19,003 --> 00:00:23,107
 « Tous présents », puis touche un nom pour noter un absent.
