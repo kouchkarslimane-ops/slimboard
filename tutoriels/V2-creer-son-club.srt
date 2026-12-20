@@ -1,15 +1,23 @@
 1
-00:00:04,068 --> 00:00:06,676
-Pas encore de club ? Donne-lui un nom.
+00:00:02,002 --> 00:00:05,764
+Touche « Compte », puis « Créer un nouveau club ».
 
 2
-00:00:06,676 --> 00:00:10,530
-Touche « Créer mon club en ligne ».
+00:00:05,764 --> 00:00:08,356
+Donne un nom à ton club.
 
 3
-00:00:10,530 --> 00:00:15,211
-Ajoute ta première équipe avec « ＋ Équipe ».
+00:00:08,356 --> 00:00:16,884
+Saisis ton e-mail, puis le code reçu.
 
 4
-00:00:15,211 --> 00:00:19,112
+00:00:16,884 --> 00:00:20,950
+Connecté : touche « Créer mon club en ligne ».
+
+5
+00:00:20,950 --> 00:00:25,636
+Ajoute ta première équipe avec « ＋ Équipe ».
+
+6
+00:00:25,636 --> 00:00:29,537
 Ton club est sauvegardé en ligne.
