@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SlimBoard · Tableau tactique et application de club de water-polo</title>
-<meta name="description" content="SlimBoard, l'application des entraîneurs de water-polo : tableau tactique animé, playbook, agenda, convocations, appel, feuilles de match en PDF et table de marque. Sur iPhone, iPad, Android et ordinateur.">
+<meta name="description" content="SlimBoard, l'application des entraîneurs de water-polo : tableau tactique animé, exercices, saison, agenda, convocations, table de marque et tournois. Sur iPhone, iPad, Android et ordinateur.">
 <link rel="canonical" href="https://slimboard.fr/">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
@@ -47,7 +47,7 @@
       "applicationCategory": "SportsApplication",
       "operatingSystem": "iOS, iPadOS, Android, Windows, macOS (application web installable)",
       "inLanguage": "fr-FR",
-      "description": "Tableau tactique de water-polo et outil de gestion de club : systèmes animés, playbook, agenda, convocations, appel, feuilles de match en PDF, table de marque."
+      "description": "Tableau tactique de water-polo et outil de gestion de club : systèmes animés, défense automatique, exercices animés, playbook, planification de la saison, agenda, convocations, appel, feuilles de match en PDF, table de marque et tournois."
     }
   ]
 }
@@ -64,7 +64,7 @@
   .more ul { padding-left:20px; margin:0; }
   h1 { font-size:28px; margin:8px 0 4px; }
   .sub { color:var(--water); font-weight:600; margin:0 0 24px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; text-align:left; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; text-align:left; }
   .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
   .card h2 { font-size:18px; margin:0 0 6px; }
   .card p { margin:0; font-size:15px; color:#3c4b5c; }
@@ -79,9 +79,10 @@
   <h1>Le tableau tactique et l'application de club du water-polo</h1>
   <p class="sub">Pensé par un entraîneur, pour les entraîneurs, les joueurs et les parents.</p>
   <div class="grid">
-    <div class="card"><h2>🤽 Le bassin</h2><p>Systèmes en plusieurs étapes, animés, en attaque comme en défense. Playbook, formations, vidéo commentée.</p></div>
-    <div class="card"><h2>📅 Le club</h2><p>Agenda, appel et présences, compos, feuilles de match en PDF, tests physiques et profils des joueurs.</p></div>
-    <div class="card"><h2>👥 Toute l'équipe</h2><p>Plusieurs entraîneurs, joueurs et parents invités par code : chacun voit son planning et répond présent ou absent.</p></div>
+    <div class="card"><h2>🤽 Le bassin</h2><p>Actions animées étape par étape, défense qui se place toute seule, exercices par poste et stratégies partagées avec l'équipe.</p></div>
+    <div class="card"><h2>📅 Le club</h2><p>Agenda, convocations, appel, saison planifiée semaine par semaine, tests physiques et profils des joueurs.</p></div>
+    <div class="card"><h2>⏱️ La table de marque</h2><p>Score, chrono et exclusions, feuille de match en PDF. Tournois sur un bassin et une journée, chrono sur d'autres écrans avec un compte et internet.</p></div>
+    <div class="card"><h2>👥 Toute l'équipe</h2><p>Entraîneurs, joueurs et parents invités par code : chacun voit son planning et répond présent, peut-être ou absent.</p></div>
   </div>
   <p style="margin:26px 0 6px"><a href="app/" style="display:inline-block;background:#0B7FA8;color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:14px 28px;border-radius:14px">🤽 Ouvrir SlimBoard</a></p>
   <p style="font-size:14px;color:#3c4b5c;margin:0 0 8px">À installer sur <b>iPhone, iPad, Android ou ordinateur</b>, sans passer par un store : <a href="installer.html"><b>Installer SlimBoard</b></a>.</p>
@@ -89,22 +90,31 @@
     <h2>Pour l'entraîneur de water-polo</h2>
     <ul>
       <li>Un tableau tactique au format du bassin : placez les bonnets, dessinez les déplacements et animez vos systèmes étape par étape.</li>
+      <li>Une défense automatique : pressing ou zone, les défenseurs se placent face à votre attaque et suivent le ballon.</li>
+      <li>Des exercices animés, poste par poste, à montrer à vos joueurs.</li>
       <li>Un playbook pour ranger vos systèmes d'attaque et de défense, et les partager avec vos joueurs.</li>
-      <li>Un chrono et une table de marque pour les matchs et les entraînements.</li>
+      <li>La saison de chaque équipe : cycles, thèmes de la semaine et séances types à ajouter à l'agenda.</li>
+      <li>Un chrono 28 s / 18 s en plein écran pour l'entraînement.</li>
     </ul>
     <h2>Pour le club</h2>
     <ul>
-      <li>Un agenda des entraînements et des matchs, avec convocations et réponses présent ou absent.</li>
+      <li>Un agenda des entraînements et des matchs, avec convocations et réponses des joueurs.</li>
       <li>L'appel à l'entraînement et le suivi des présences.</li>
-      <li>Les compositions d'équipe et les feuilles de match en PDF.</li>
-      <li>Les tests physiques et la fiche de chaque joueur.</li>
+      <li>Les compositions d'équipe, le covoiturage et la liste du matériel pour les matchs.</li>
+      <li>Les tests physiques, avec une grille par niveau, et la fiche de chaque joueur.</li>
+    </ul>
+    <h2>Pour les matchs et les tournois</h2>
+    <ul>
+      <li>Une table de marque : score, chrono des périodes, possession, temps morts, exclusions et feuille de match en PDF.</li>
+      <li>Le chrono en grand sur d'autres téléphones, tablettes ou télés autour du bassin, en scannant un code (il faut un compte et internet).</li>
+      <li>Des tournois sur un bassin et une journée : poules, horaires, classements et finales.</li>
     </ul>
     <h2>Pour les joueurs et les parents</h2>
-    <p>Chacun rejoint le club avec un code ou un lien d'invitation, voit son planning et répond aux convocations depuis son téléphone.</p>
+    <p>Chacun rejoint le club avec un code ou un lien d'invitation, voit son planning, répond aux convocations et revoit les systèmes de l'équipe depuis son téléphone. Deux guides animés expliquent les règles du water-polo : un pour les parents et le public, un pour les joueurs qui débutent.</p>
     <h2>En savoir plus</h2>
     <ul>
-      <li><a href="tableau-tactique-water-polo.html">Le tableau tactique de water-polo</a> : systèmes animés et playbook partagé.</li>
-      <li><a href="gestion-club-water-polo.html">La gestion de club de water-polo</a> : agenda, convocations, appel et table de marque.</li>
+      <li><a href="tableau-tactique-water-polo.html">Le tableau tactique de water-polo</a> : systèmes animés, défense automatique et playbook partagé.</li>
+      <li><a href="gestion-club-water-polo.html">La gestion de club de water-polo</a> : agenda, convocations, saison, table de marque et tournois.</li>
       <li><a href="chrono-water-polo-28-18-secondes.html">Le chrono 28 s / 18 s</a> : le temps de possession en plein écran pour l'entraînement.</li>
       <li><a href="tutoriels/">Les tutoriels vidéo</a> : six vidéos de moins de 30 secondes pour démarrer.</li>
     </ul>
