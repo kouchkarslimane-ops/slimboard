@@ -1,0 +1,53 @@
+/* Couleurs reprises de theme.js (direction « Bord de bassin »). */
+:root{--ground:#f4f6f2;--line:#c2cbc0;--ink:#15212b;--muted:#4a555e;--night:#0b1d33;--water:#0b7fa8;--buoy:#ffd21f;--tint:#eef6f9;--soft:#eef1ec}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.45 Barlow,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.haut{background:var(--night);color:#fff;display:flex;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
+.haut h1{font-size:18px}.haut span{color:#cfe0ff;font-size:13px;margin-left:auto}
+.haut button{background:none;border:1px solid #8fa3bf;color:#fff}
+.cadre{display:grid;grid-template-columns:minmax(300px,380px) 1fr;height:calc(100vh - 62px)}
+.liste{border-right:1px solid var(--line);overflow:auto;padding:16px;background:#fff}
+.fiche{overflow:auto;padding:20px 28px 48px}
+.fiche>*{max-width:860px}
+button{min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+button:hover{border-color:var(--night)}
+button:disabled{opacity:.55;cursor:default}
+button.fort{background:var(--night);border-color:var(--night);color:#fff;font-weight:600}
+input,select,textarea{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:76px;resize:vertical}
+label{display:block;font-size:13px;color:var(--muted)}
+label input,label select,label textarea{display:block;margin-top:4px;color:var(--ink);font-size:15px}
+.rang{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.puces{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.puces button{min-height:36px;padding:5px 11px;font-size:13px}
+[aria-pressed=true],[aria-selected=true]{background:var(--night)!important;border-color:var(--night)!important;color:#fff}
+.club{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px}
+.club[aria-current=true]{border-color:var(--water);background:var(--tint);box-shadow:inset 4px 0 var(--water)}
+.club b{display:block}.club small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.onglets{display:flex;gap:6px;margin:18px 0 4px}
+.bloc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:14px}
+.bloc h3{font-size:16px}
+.bloc p{margin-top:6px}
+.gris{color:var(--muted);font-size:14px}
+.ton{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;margin:4px 4px 0 0}
+.t-danger{background:#fde3e0;color:#a52f22}.t-warn{background:#fff4d6;color:#7d5700}.t-success{background:#dff5e8;color:#176c41}.t-info{background:#d9edf6;color:#086282}.t-muted{background:#e6ebe4;color:var(--muted)}
+.constat{border-radius:8px;padding:10px 12px;margin-top:8px}
+.message{white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:12px;margin-top:10px;font-size:14px}
+a.lien{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none}
+a.lien:hover{border-color:var(--night)}
+details{margin-top:12px}summary{cursor:pointer;padding:6px 0}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:13px;font-weight:600}
+th,td{padding:7px 8px 7px 0;border-bottom:1px solid var(--soft);overflow-wrap:anywhere}
+.etat{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--night);color:#fff;border-radius:8px;padding:12px 18px;max-width:92vw;z-index:2}
+.etat.mal{background:#a52f22}
+.vide{padding:40px 20px;text-align:center;color:var(--muted)}
+.entree{max-width:420px;margin:9vh auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px}
+.entree h1{font-size:22px}.entree label{margin-top:16px}.entree button{margin-top:16px}
+.retour{display:none}
+@media(max-width:820px){.cadre{display:block;height:auto}.liste{border:0;min-height:80vh}.cadre.ouvert .liste{display:none}.cadre:not(.ouvert) .fiche{display:none}.fiche{padding:16px}.retour{display:inline-block;margin-bottom:12px}}
