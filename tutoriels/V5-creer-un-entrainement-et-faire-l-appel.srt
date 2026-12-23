@@ -1,19 +1,27 @@
 1
-00:00:02,002 --> 00:00:05,087
-Choisis ton équipe, puis touche « ＋ Événement ».
+00:00:02,002 --> 00:00:04,217
+Dans l’agenda, touche « ＋ Événement ».
 
 2
-00:00:05,087 --> 00:00:11,153
-Entraînement, date, horaires : touche « Enregistrer ».
+00:00:04,217 --> 00:00:09,622
+Touche « Début » : choisis l’heure, puis les minutes.
 
 3
-00:00:11,153 --> 00:00:14,258
-Les familles le voient tout de suite dans leur planning.
+00:00:09,622 --> 00:00:14,527
+La fin se choisit pareil, ou par sa durée. Puis « Enregistrer ».
 
 4
-00:00:14,258 --> 00:00:19,003
-Le jour J, ouvre l’événement et touche « ✅ Appel ».
+00:00:14,527 --> 00:00:17,230
+Les parents le voient tout de suite dans leur planning.
 
 5
-00:00:19,003 --> 00:00:23,107
-« Tous présents », puis touche un nom pour noter un absent.
+00:00:17,230 --> 00:00:19,513
+Le jour J, touche « Faire l’appel » en haut de l’agenda.
+
+6
+00:00:19,513 --> 00:00:22,960
+Note les absents, puis « Les autres sont présents ».
+
+7
+00:00:22,960 --> 00:00:26,264
+L’appel est fait, et tu peux encore le corriger.
