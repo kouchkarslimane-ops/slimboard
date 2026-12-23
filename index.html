@@ -57,17 +57,25 @@
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   main { max-width:860px; margin:0 auto; padding:24px 16px 48px; text-align:center; }
-  .logo { width:100%; max-width:640px; height:auto; }
+  .logo { width:100%; max-width:min(640px, 88vw); height:auto; }
   .more { text-align:left; margin-top:32px; }
   .more h2 { font-size:21px; margin:26px 0 8px; }
   .more p, .more li { font-size:16px; color:#3c4b5c; }
   .more ul { padding-left:20px; margin:0; }
-  h1 { font-size:28px; margin:8px 0 4px; }
+  h1 { font-size:28px; line-height:1.25; margin:8px 0 8px; }
   .sub { color:var(--water); font-weight:600; margin:0 0 24px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; text-align:left; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
-  .card h2 { font-size:18px; margin:0 0 6px; }
-  .card p { margin:0; font-size:15px; color:#3c4b5c; }
+  .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:0 0 10px; }
+  .btn { display:inline-block; background:#fff; color:var(--ink); border:2px solid var(--ink); text-decoration:none; font-weight:800; font-size:18px; padding:13px 26px; border-radius:14px; }
+  .btn.fort { background:var(--buoy); border-color:var(--buoy); }
+  .aide { font-size:14px; color:#3c4b5c; margin:0 auto 8px; max-width:560px; }
+  .ecrans { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; margin:24px -16px 12px; padding:4px 16px 12px; text-align:left; }
+  .ecrans figure { flex:0 0 min(68vw, 270px); margin:0; scroll-snap-align:center; }
+  .ecrans img { display:block; width:100%; height:auto; border-radius:22px; border:5px solid var(--ink); }
+  .ecrans h2 { font-size:18px; margin:12px 0 4px; }
+  .ecrans p { margin:0; font-size:15px; color:#3c4b5c; }
+  @media (min-width:900px) {
+    .ecrans { display:grid; grid-template-columns:repeat(4, 1fr); width:min(1120px, calc(100vw - 48px)); margin-left:50%; transform:translateX(-50%); overflow:visible; padding:0; }
+  }
   .gift { display:inline-block; margin:24px 0 8px; background:var(--buoy); border-radius:999px; padding:8px 18px; font-weight:700; }
   footer { margin-top:32px; font-size:14px; color:#5b6b7c; }
   a { color:var(--water); }
@@ -78,14 +86,19 @@
   <picture><source srcset="logo.webp" type="image/webp"><img class="logo" src="logo-1280.png" alt="SlimBoard, le tableau tactique du water-polo" width="1280" height="418"></picture>
   <h1>Le tableau tactique et l'application de club du water-polo</h1>
   <p class="sub">Pensé par un entraîneur, pour les entraîneurs, les joueurs et les parents.</p>
-  <div class="grid">
-    <div class="card"><h2>🤽 Le bassin</h2><p>Actions animées étape par étape, défense qui se place toute seule, exercices par poste et stratégies partagées avec l'équipe.</p></div>
-    <div class="card"><h2>📅 Le club</h2><p>Agenda, convocations, appel, saison planifiée semaine par semaine, tests physiques et profils des joueurs.</p></div>
-    <div class="card"><h2>⏱️ La table de marque</h2><p>Score, chrono et exclusions, feuille de match en PDF. Tournois sur un bassin et une journée, chrono sur d'autres écrans avec un compte et internet.</p></div>
-    <div class="card"><h2>👥 Toute l'équipe</h2><p>Entraîneurs, joueurs et parents invités par code : chacun voit son planning et répond présent, peut-être ou absent.</p></div>
+  <div class="actions">
+    <a class="btn fort" href="demo/">Essayer sans compte</a>
   </div>
-  <p style="margin:26px 0 6px"><a href="app/" style="display:inline-block;background:#0B7FA8;color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:14px 28px;border-radius:14px">🤽 Ouvrir SlimBoard</a></p>
-  <p style="font-size:14px;color:#3c4b5c;margin:0 0 8px">À installer sur <b>iPhone, iPad, Android ou ordinateur</b>, sans passer par un store : <a href="installer.html"><b>Installer SlimBoard</b></a>.</p>
+  <p style="margin:0 0 10px">Déjà un compte ? <a href="app/"><b>Ouvrir SlimBoard</b></a></p>
+  <p class="aide">La démonstration montre un club inventé, vu par l'entraîneur, le club, le joueur ou le parent. Rien n'est enregistré.</p>
+  <div class="ecrans" role="region" aria-label="SlimBoard en images" tabindex="0">
+    <figure><a href="demo/#entraineur"><img src="images/accueil-tableau.webp" alt="Le tableau tactique : une attaque placée face à une défense en individuelle" width="585" height="1266"></a><figcaption><h2>Le bassin</h2><p>Actions animées étape par étape, défense qui se place toute seule, exercices par poste et stratégies partagées avec l'équipe.</p></figcaption></figure>
+    <figure><a href="demo/#entraineur"><img src="images/accueil-agenda.webp" alt="L'agenda de l'entraîneur : l'entraînement du soir et les réponses des joueurs" width="585" height="1266"></a><figcaption><h2>Le club</h2><p>Agenda, convocations, appel, saison planifiée semaine par semaine, tests physiques et profils des joueurs.</p></figcaption></figure>
+    <figure><a href="demo/#parent"><img src="images/accueil-parent.webp" alt="La convocation vue par un parent : rendez-vous, affaires à prévoir et place dans la voiture" width="585" height="1266" loading="lazy"></a><figcaption><h2>Les joueurs et les parents</h2><p>Invités par un code, ils voient leur planning, répondent présent, peut-être ou absent, et retrouvent leur place dans le covoiturage.</p></figcaption></figure>
+    <figure><a href="demo/#entraineur"><img src="images/accueil-table.webp" alt="La table de marque pendant un match : score, chrono et possession" width="585" height="1266" loading="lazy"></a><figcaption><h2>La table de marque</h2><p>Score, chrono et exclusions, feuille de match en PDF. Tournois sur un bassin et une journée, chrono sur d'autres écrans avec un compte et internet.</p></figcaption></figure>
+  </div>
+  <p class="aide">Écrans de l'application, avec un club et des joueurs inventés.</p>
+  <p class="aide">À installer sur <b>iPhone, iPad, Android ou ordinateur</b>, sans passer par un store : <a href="installer.html"><b>Installer SlimBoard</b></a>.</p>
   <section class="more">
     <h2>Pour l'entraîneur de water-polo</h2>
     <ul>

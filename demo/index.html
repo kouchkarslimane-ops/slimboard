@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essayer SlimBoard · Démonstration avec un club de water-polo inventé</title>
+<meta name="description" content="Essayez SlimBoard sans compte : un club de water-polo inventé, vu par l'entraîneur, le club, le joueur ou le parent.">
+<link rel="canonical" href="https://slimboard.fr/demo/">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<meta property="og:title" content="Essayer SlimBoard sans compte">
+<meta property="og:description" content="Un club de water-polo inventé, vu par l'entraîneur, le club, le joueur ou le parent.">
+<meta property="og:image" content="https://slimboard.fr/logo-1280.png">
+<style>
+  :root { --ink:#0B1D33; --water:#0B7FA8; --buoy:#FFD21F; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; overflow:hidden; }
+  body { display:flex; flex-direction:column; height:100dvh; background:var(--ink); color:#fff; font:15px/1.3 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  header { padding:6px 12px; padding-top:max(6px, env(safe-area-inset-top)); display:flex; flex-wrap:wrap; gap:4px 16px; align-items:center; justify-content:space-between; }
+  .quoi { flex:1 1 170px; min-width:0; font-size:14px; }
+  .creer { background:var(--buoy); color:var(--ink); font-size:14px; font-weight:800; text-decoration:none; padding:6px 12px; border-radius:10px; white-space:nowrap; }
+  .roles { flex:1 1 340px; max-width:560px; display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; background:#1d3350; border-radius:12px; padding:2px; }
+  .roles button { min-height:44px; border:0; border-radius:9px; background:none; color:#fff; font:inherit; font-weight:700; padding:0 2px; cursor:pointer; }
+  .roles button[aria-pressed=true] { background:#fff; color:var(--ink); }
+  :focus-visible { outline:3px solid var(--buoy); outline-offset:2px; }
+  iframe { flex:1; width:100%; border:0; background:#f4f6f2; min-height:0; }
+  #avis { position:fixed; left:50%; bottom:92px; transform:translateX(-50%); width:min(420px, calc(100% - 32px)); background:var(--ink); color:#fff; border:2px solid var(--buoy); border-radius:14px; padding:14px 16px; text-align:center; font:inherit; cursor:pointer; }
+  #avis[hidden] { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="quoi"><b>Démo</b> · club inventé</div>
+  <a class="creer" href="../app/">Créer mon club</a>
+  <div class="roles" role="group" aria-label="Voir l'application en tant que">
+    <button type="button" data-role="entraineur">Entraîneur</button>
+    <button type="button" data-role="club">Club</button>
+    <button type="button" data-role="joueur">Joueur</button>
+    <button type="button" data-role="parent">Parent</button>
+  </div>
+</header>
+<noscript><p style="padding:16px">La démonstration a besoin de JavaScript.</p></noscript>
+<div role="status"><button type="button" id="avis" hidden></button></div>
+<script>
+(function () {
+  var ROLES = ['entraineur', 'club', 'joueur', 'parent'];
+  var cadre = null, role = null, serveur = null, pret = false, minuteur = null;
+  var avis = document.getElementById('avis');
+  function dire(texte, duree) {
+    avis.textContent = texte;
+    avis.hidden = false;
+    clearTimeout(minuteur);
+    minuteur = setTimeout(function () { avis.hidden = true; }, duree || 5000);
+  }
+  function ouvrir(r) {
+    role = ROLES.indexOf(r) >= 0 ? r : 'entraineur';
+    document.querySelectorAll('[data-role]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.role === role)); });
+    if (cadre) cadre.remove();
+    pret = false;
+    cadre = document.createElement('iframe');
+    cadre.title = 'SlimBoard, démonstration';
+    // SANS allow-same-origin : la démonstration ne peut pas lire ni modifier les données de la vraie application
+    cadre.setAttribute('sandbox', 'allow-scripts allow-modals allow-forms allow-downloads');
+    cadre.setAttribute('allow', 'autoplay; fullscreen; screen-wake-lock; focus-without-user-activation');
+    cadre.name = JSON.stringify({ role: role, serveur: serveur });
+    // le cadre a quitté l'application (lien vers un autre site) : on la rouvre
+    cadre.onload = function () { if (!pret) return ouvrir(role); pret = false; };
+    cadre.src = 'app.html';
+    document.body.insertBefore(cadre, avis.parentNode);
+  }
+  window.addEventListener('message', function (e) {
+    if (!cadre || e.source !== cadre.contentWindow || !e.data || e.data.slimDemo !== 1) return;
+    if (e.data.type === 'pret') pret = true;
+    if (e.data.type === 'serveur' && typeof e.data.valeur === 'string') serveur = e.data.valeur;
+    if (e.data.type === 'deconnexion') ouvrir(role);
+    if (e.data.type === 'sortie') dire("Dans la démonstration, rien n'est envoyé ni ouvert ailleurs. Avec votre club, ce bouton fonctionne.");
+  });
+  document.querySelectorAll('[data-role]').forEach(function (b) {
+    b.addEventListener('click', function () { history.replaceState(null, '', '#' + b.dataset.role); ouvrir(b.dataset.role); });
+  });
+  window.addEventListener('hashchange', function () { ouvrir(location.hash.slice(1)); });
+  avis.addEventListener('click', function () { avis.hidden = true; });
+  ouvrir(location.hash.slice(1));
+  dire('Essayez : répondez « Présent » au match côté Parent, puis revenez côté Entraîneur. Rien n\'est enregistré.', 9000);
+})();
+</script>
+</body>
+</html>
