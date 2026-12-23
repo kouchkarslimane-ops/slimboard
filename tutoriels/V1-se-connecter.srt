@@ -1,19 +1,19 @@
 1
-00:00:02,002 --> 00:00:04,047
-SlimBoard s’ouvre sur Club : touche « Compte » en haut.
+00:00:02,002 --> 00:00:05,437
+SlimBoard s’ouvre sur Club : touche « Compte », puis « Mon compte ».
 
 2
-00:00:04,047 --> 00:00:07,394
+00:00:05,437 --> 00:00:08,779
 Saisis ton adresse e-mail.
 
 3
-00:00:07,394 --> 00:00:09,378
+00:00:08,779 --> 00:00:10,753
 Touche « Recevoir le lien de connexion ».
 
 4
-00:00:09,378 --> 00:00:13,091
+00:00:10,753 --> 00:00:14,444
 Tu reçois un lien, ou un code à 8 chiffres à saisir ici.
 
 5
-00:00:13,091 --> 00:00:17,195
+00:00:14,444 --> 00:00:18,545
 Pas de mot de passe à retenir : tu es connecté.
