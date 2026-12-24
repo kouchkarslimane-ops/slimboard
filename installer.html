@@ -34,6 +34,8 @@
   <h1>Installer SlimBoard</h1>
   <p class="sub">Sans store : directement depuis slimboard.fr, sur tous vos appareils.</p>
 
+  <p class="small" id="instagram" hidden><b>Vous venez d'Instagram ?</b> L'installation ne marche pas depuis sa fenêtre. Ouvrez son menu ⋯ et choisissez d'ouvrir la page dans votre navigateur, ou tapez <b>slimboard.fr</b> dans Safari ou Chrome.</p>
+
   <div class="card" id="ios">
     <span class="tag">Votre appareil</span>
     <h2>📱 iPhone et iPad</h2>
@@ -42,7 +44,7 @@
       <li>Touchez <b>Partager</b> (le carré avec une flèche vers le haut).</li>
       <li>Choisissez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li>
     </ol>
-    <p class="small">SlimBoard s'ouvre ensuite en plein écran depuis son icône, comme une appli, et reste utilisable sans réseau au bord du bassin.</p>
+    <p class="small">SlimBoard s'ouvre ensuite en plein écran depuis son icône, comme une appli. Il faut internet pour l'ouvrir : lancez-la avant d'arriver au bassin. Si le réseau coupe ensuite, le tableau tactique et la table de marque continuent de marcher tant qu'elle reste ouverte.</p>
   </div>
 
   <div class="card" id="android">
@@ -53,7 +55,7 @@
       <li>Ouvrez <a href="app/">slimboard.fr/app</a> dans <b>Chrome</b>.</li>
       <li>Menu <b>⋮</b> → <b>Installer l'application</b> (ou <b>Ajouter à l'écran d'accueil</b>).</li>
     </ol>
-    <p class="small">L'icône SlimBoard apparaît avec vos autres applis, s'ouvre en plein écran et fonctionne sans réseau. Les mises à jour sont automatiques.</p>
+    <p class="small">L'icône SlimBoard apparaît avec vos autres applis et s'ouvre en plein écran. Les mises à jour sont automatiques. Il faut internet pour l'ouvrir : lancez-la avant d'arriver au bassin. Si le réseau coupe ensuite, le tableau tactique et la table de marque continuent de marcher tant qu'elle reste ouverte.</p>
     <details style="margin-top:10px">
       <summary><b>Appli Android à télécharger (APK)</b>, pour l'enregistrement audio et les notifications natives</summary>
       <a class="btn" href="https://github.com/kouchkarslimane-ops/slimboard/releases/latest/download/SlimBoard.apk">⬇️ Télécharger SlimBoard pour Android</a>
@@ -88,6 +90,7 @@
     var ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
     var id = /iPhone|iPad|iPod/.test(ua) || ipad ? 'ios' : /Android/.test(ua) ? 'android' : 'pc';
     var el = document.getElementById(id);
+    if (/Instagram/.test(ua)) document.getElementById('instagram').hidden = false;
     if (el) { el.className += ' here'; el.parentNode.insertBefore(el, el.parentNode.querySelector('.card')); }
   })();
 </script>

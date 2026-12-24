@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr" data-appli="demo-5ffa337aeff4fa851348c6bcc2b5b7ae.js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <!-- aucune connexion possible depuis la démonstration, même par erreur -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://slimboard.fr http://localhost:*; style-src 'unsafe-inline'; font-src data: https://slimboard.fr http://localhost:*; img-src data: blob: https://slimboard.fr http://localhost:*; media-src data: blob: https://slimboard.fr http://localhost:*; frame-src data: blob:; connect-src data: blob:; form-action 'none'; base-uri 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>SlimBoard, démonstration</title>
+    <style id="expo-reset">
+      html, body { height: 100%; overscroll-behavior: none; }
+      body { overflow: hidden; margin: 0; }
+      #root { display: flex; height: 100%; flex: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+// Chargé AVANT l'application de démonstration (demo/app.html).
+// La démonstration vit sur le même site que la vraie application (slimboard.fr/app/) : elle ne doit JAMAIS toucher aux
+// données gardées dans le navigateur d'un vrai utilisateur. Le cadre « sandbox » sans allow-same-origin lui donne une
+// origine à part (« null ») : le navigateur lui refuse lui-même localStorage et IndexedDB du site. Hors de ce cadre,
+// l'application n'est pas lancée du tout.
+(function () {
+  if (self.origin !== 'null' || window.parent === window) return void window.location.replace('./');
+  var dire = function (m) { window.parent.postMessage(Object.assign({ slimDemo: 1 }, m), '*'); };
+  var depart = {};
+  try { depart = JSON.parse(window.name || '{}'); } catch (e) {}
+  // mémoire vive à la place du stockage du navigateur : tout disparaît à la fermeture
+  var memoire = function (surEcriture) {
+    var m = new Map();
+    return {
+      get length() { return m.size; },
+      key: function (i) { return Array.from(m.keys())[i] || null; },
+      getItem: function (k) { return m.has(String(k)) ? m.get(String(k)) : null; },
+      setItem: function (k, v) { m.set(String(k), String(v)); if (surEcriture) surEcriture(String(k), String(v)); },
+      removeItem: function (k) { m.delete(String(k)); if (surEcriture) surEcriture(String(k), null); },
+      clear: function () { m.clear(); },
+    };
+  };
+  var pret = false;
+  var local = memoire(function (k, v) {
+    if (!pret) return;
+    if (k === 'slim-fake/server' && v) dire({ type: 'serveur', valeur: v }); // gardé par la page le temps de la visite
+    if (k === 'slim-fake/session' && !v) dire({ type: 'deconnexion' });
+  });
+  Object.defineProperty(window, 'localStorage', { configurable: true, value: local });
+  Object.defineProperty(window, 'sessionStorage', { configurable: true, value: memoire() });
+  Object.defineProperty(window, 'indexedDB', { configurable: true, value: undefined });
+  // refusés par le navigateur dans ce cadre : absents plutôt qu'en erreur (l'application sait s'en passer)
+  ['locks', 'serviceWorker'].forEach(function (k) { try { delete Navigator.prototype[k]; } catch (e) {} });
+  if (depart.serveur) local.setItem('slim-fake/server', depart.serveur);
+  local.setItem('slim-fake/session', (depart.role || 'entraineur') + '@demo.test');
+  local.setItem('slimboard/demarrage-masque', '{"quatre-onglets":1}'); // message destiné aux anciens utilisateurs
+  pret = true;
+  // rien ne sort de la démonstration : ni WhatsApp, ni e-mail, ni téléphone, ni site externe
+  window.open = function () { dire({ type: 'sortie' }); return { closed: false, close: function () {}, focus: function () {} }; };
+  Object.defineProperty(Navigator.prototype, 'share', { configurable: true, value: function () { dire({ type: 'sortie' }); return Promise.resolve(); } });
+  Object.defineProperty(Navigator.prototype, 'canShare', { configurable: true, value: function () { return true; } });
+  window.SLIM_SANS_GUIDE = true;
+  dire({ type: 'pret' });
+  var s = document.createElement('script');
+  s.src = document.documentElement.getAttribute('data-appli');
+  document.head.appendChild(s);
+})();
+
+    </script>
+  </body>
+</html>
