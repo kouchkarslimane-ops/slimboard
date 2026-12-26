@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlimBoard · Lavagna tattica animata per la pallanuoto</title>
+<meta name="description" content="SlimBoard è una lavagna tattica animata per allenatori di pallanuoto: muovi i giocatori, avvia l&#x27;azione passo dopo passo e guardala in 3D. Oggi è in francese. La vuoi in italiano? Scrivici.">
+<link rel="canonical" href="https://slimboard.fr/it/">
+<link rel="alternate" hreflang="en" href="https://slimboard.fr/en/">
+<link rel="alternate" hreflang="es" href="https://slimboard.fr/es/">
+<link rel="alternate" hreflang="it" href="https://slimboard.fr/it/">
+<link rel="alternate" hreflang="fr" href="https://slimboard.fr/">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="SlimBoard">
+<meta property="og:url" content="https://slimboard.fr/it/">
+<meta property="og:title" content="SlimBoard · Lavagna tattica animata per la pallanuoto">
+<meta property="og:description" content="Muovi i giocatori, avvia l&#x27;azione passo dopo passo e guardala in 3D. Creata da un allenatore di pallanuoto.">
+<meta property="og:image" content="https://slimboard.fr/logo-1280.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="418">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --ink:#0B1D33; --water:#0B7FA8; --buoy:#FFD21F; --bg:#f3f5f1; --soft:#3c4b5c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:1040px; margin:0 auto; padding:20px 16px 48px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px; }
+  header img { display:block; width:190px; height:auto; }
+  header { flex-wrap:wrap; }
+  header nav { display:flex; gap:18px; }
+  header a { display:inline-block; padding:10px 0; }
+  a { color:#086a8d; }
+  h1 { font-size:32px; line-height:1.18; margin:0 0 12px; text-wrap:balance; }
+  h2 { font-size:23px; line-height:1.25; margin:0 0 8px; text-wrap:balance; }
+  p { margin:0 0 14px; }
+  .soft { color:var(--soft); font-size:15px; }
+  .btn { display:inline-block; background:var(--buoy); color:var(--ink); text-decoration:none; font-weight:800; font-size:18px; line-height:1.3; padding:14px 24px; border-radius:14px; }
+  .btn:focus-visible, a:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  video { display:block; width:100%; height:auto; border-radius:18px; background:var(--water); }
+  section > video { max-width:760px; }
+  .hero { display:grid; gap:24px; }
+  .hero video { max-width:420px; margin:0 auto; }
+  section { margin-top:48px; }
+  ul { padding-left:20px; margin:0; color:var(--soft); }
+  li { margin-bottom:8px; }
+  li b { color:var(--ink); }
+  .ask { background:var(--ink); color:#fff; border-radius:20px; padding:26px 22px; }
+  .ask .soft { color:#d5dfe9; }
+  .ask .soft { margin:16px 0 0; }
+  .ask .soft a { color:#fff; }
+  .ask .btn:focus-visible { outline-color:#fff; }
+  footer { margin-top:40px; font-size:14px; color:#526172; }
+  @media (min-width:820px) {
+    .hero { grid-template:"intro video" auto "invite video" auto / 1fr 400px; gap:12px 48px; }
+    .intro { grid-area:intro; align-self:end; } .hero video { grid-area:video; } .invite { grid-area:invite; }
+    h1 { font-size:44px; }
+    .ask { padding:36px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../logo-1280.png" alt="SlimBoard" width="1280" height="418">
+    <nav><a href="../" lang="fr" hreflang="fr">Français</a> <a href="../en/" lang="en" hreflang="en">English</a> <a href="../es/" lang="es" hreflang="es">Español</a></nav>
+  </header>
+
+  <div class="hero">
+    <div class="intro">
+      <h1>Dai vita ai tuoi schemi di pallanuoto</h1>
+      <p>Posiziona i giocatori, muovili passo dopo passo e premi play. La squadra vede chi nuota, dove va, chi passa e chi tira.</p>
+    </div>
+    <video src="board.mp4" poster="../en/board.webp" width="720" height="960" autoplay muted loop playsinline controls aria-label="Controfuga due contro uno sulla lavagna: il bianco 4 attira il difensore e passa al bianco 2, che segna"></video>
+    <div class="invite">
+      <p>SlimBoard è stata creata da un allenatore di pallanuoto in Francia. <b>Oggi l'app è in francese.</b> La useresti in italiano?</p>
+      <p><a class="btn" href="https://ig.me/m/slimboard.fr">Scrivici su Instagram</a></p>
+      <p class="soft">Dicci il tuo paese e la categoria che alleni.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Guardala in 3D</h2>
+    <p>Il difensore anticipa il tuo centroboa e il passaggio diretto è chiuso. Fai girare la palla sul perimetro finché si apre la linea di passaggio.</p>
+    <video src="../en/3d.mp4" poster="../en/3d.webp" width="960" height="666" preload="none" muted playsinline controls aria-label="Vista in 3D: la palla gira sul perimetro e arriva al centroboa, che segna"></video>
+  </section>
+
+  <section>
+    <h2>Cosa puoi fare da allenatore</h2>
+    <ul>
+      <li><b>Animare gli schemi:</b> 6 contro 6, superiorità, inferiorità e controfuga.</li>
+      <li><b>Schierare la difesa in automatico:</b> a pressing o a zona, i difensori seguono la palla.</li>
+      <li><b>Condividere uno schema in video</b> con la squadra.</li>
+      <li><b>Gestire il possesso in allenamento</b> con un cronometro da 28/18 secondi a schermo intero.</li>
+      <li><b>Usarla a bordo vasca:</b> iPhone, iPad, Android o computer.</li>
+    </ul>
+    <p class="soft" style="margin-top:14px">Vuoi darle subito un'occhiata? <a href="../demo/" hreflang="fr">Prova la demo in francese</a>. Non serve un account.</p>
+  </section>
+
+  <section class="ask">
+    <h2>Useresti SlimBoard in italiano?</h2>
+    <p>Se sei un allenatore di pallanuoto, scrivici il tuo paese e la categoria che alleni.</p>
+    <a class="btn" href="https://ig.me/m/slimboard.fr">Scrivici su Instagram</a>
+    <p class="soft">Per allenatori e dirigenti di società maggiorenni. Non inviare nomi, foto o dati dei tuoi giocatori. Se il pulsante non apre la chat, cerca <a href="https://www.instagram.com/slimboard.fr/">@slimboard.fr su Instagram</a>.</p>
+  </section>
+
+  <footer>
+    <p>Per ora gli account delle società, con accesso per giocatori e famiglie, sono riservati ai club in Francia.</p>
+    <p><a href="../confidentialite.html" hreflang="fr">Informativa sulla privacy (in francese)</a> · <a href="../conditions.html" hreflang="fr">Condizioni d'uso (in francese)</a></p>
+    <p>SlimBoard · Slimane KOUCHKAR, ditta individuale · Francia</p>
+  </footer>
+</main>
+</body>
+</html>
