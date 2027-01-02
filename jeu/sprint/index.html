@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self'; frame-src 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L’engagement : à toi de jouer · SlimBoard</title>
+<meta name="description" content="Un mini-jeu de water-polo en 3D. Gratuit, sans compte, rien à installer.">
+<link rel="canonical" href="https://slimboard.fr/jeu/sprint/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="SlimBoard">
+<meta property="og:url" content="https://slimboard.fr/jeu/sprint/">
+<meta property="og:title" content="L’engagement : à toi de jouer">
+<meta property="og:description" content="Un mini-jeu de water-polo en 3D. Gratuit, sans compte, rien à installer.">
+<meta property="og:image" content="https://slimboard.fr/jeu/sprint/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/jeu/jeu.css">
+</head>
+<body class="partie">
+<header><a class="marque" href="/">SLIM<span>BOARD</span></a><nav><a href="/jeu/tous/">Tous les jeux</a><button id="defi" type="button">Défier un ami</button></nav></header>
+<iframe src="partie.html" title="Mini-jeu L’engagement"></iframe>
+<div id="copie" hidden><label for="acopier">Copie ce message et colle-le dans ta conversation :</label><textarea id="acopier" readonly rows="3"></textarea><button id="ferme" type="button">Fermer</button></div>
+<script>const JEU = {"id":"sprint","nom":"L’engagement","max":4,"unite":"/ 4"};
+// Page publique d'un mini-jeu (scripts/build-jeux-site.js) : le jeu est dans le cadre, le reste sert à revenir et à défier un ami. Aucun score gardé ni envoyé.
+const $ = (i) => document.getElementById(i), cadre = document.querySelector('iframe');
+let points = null;
+addEventListener('message', (e) => {
+  if (e.source !== cadre.contentWindow) return;
+  let m; try { m = JSON.parse(e.data); } catch (err) { return; }
+  if (!m || m.slimJeu !== 1 || m.jeu !== JEU.id) return;
+  if (m.partie !== undefined) document.body.classList.toggle('joue', !!m.partie);
+  if (Number.isInteger(m.points) && m.points >= 0 && m.points <= JEU.max) { points = m.points; document.body.classList.remove('joue'); document.body.classList.add('fini'); }
+});
+const message = () => (points ? `🤽 J’ai fait ${points} ${JEU.unite} à « ${JEU.nom} ». Tu fais mieux ?` : `🤽 Essaie « ${JEU.nom} », un mini-jeu de water-polo. Tu fais combien ?`);
+// partage du téléphone, sinon copie, sinon texte à sélectionner (le navigateur d'Instagram peut refuser les deux premiers)
+$('defi').addEventListener('click', async () => {
+  const url = document.querySelector('link[rel=canonical]').href, texte = `${message()}\n👉 ${url}`;
+  if (navigator.share) { try { await navigator.share({ text: message(), url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(texte); $('defi').textContent = 'Message copié !'; setTimeout(() => { $('defi').textContent = 'Défier un ami'; }, 2500); return; } catch (e) { /* copie refusée */ }
+  $('copie').hidden = false; $('acopier').value = texte; $('acopier').focus(); $('acopier').select();
+});
+$('ferme').addEventListener('click', () => { $('copie').hidden = true; $('defi').focus(); });
+</script>
+</body>
+</html>
