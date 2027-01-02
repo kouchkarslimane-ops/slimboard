@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self'; frame-src 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mini-jeu de water-polo : à toi de jouer · SlimBoard</title>
+<meta name="description" content="Un mini-jeu de water-polo en 3D. Gratuit, sans compte, rien à installer.">
+<link rel="canonical" href="https://slimboard.fr/jeu/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="SlimBoard">
+<meta property="og:url" content="https://slimboard.fr/jeu/">
+<meta property="og:title" content="Mini-jeu de water-polo : à toi de jouer">
+<meta property="og:description" content="Un mini-jeu de water-polo en 3D. Gratuit, sans compte, rien à installer.">
+<meta property="og:image" content="https://slimboard.fr/jeu/cinq/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/jeu/jeu.css">
+</head>
+<body class="liste">
+<main><p><a href="tous/">Ouvrir les mini-jeux</a></p></main>
+<script>
+let id = "cinq";
+for (const [quand, j] of [[1801998000000,"18"],[1803207600000,"contre"],[1804417200000,"pointe"],[1805626800000,"tous"]]) if (Date.now() >= quand) id = j;
+location.replace(id + '/');
+</script>
+</body>
+</html>
